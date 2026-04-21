@@ -64,6 +64,20 @@ validation_error_response_definition = {
             "title": "Detail",
             "type": "array",
             "items": {"$ref": REF_PREFIX + "ValidationError"},
+        },
+        "errors": {
+            "title": "Errors",
+            "description": "按字段聚合的错误信息，便于机器处理",
+            "type": "object",
+            "additionalProperties": {
+                "type": "array",
+                "items": {"type": "string"}
+            }
+        },
+        "message": {
+            "title": "Message",
+            "description": "适合展示给用户的简短错误提示",
+            "type": "string"
         }
     },
 }
