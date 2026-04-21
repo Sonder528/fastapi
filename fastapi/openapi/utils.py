@@ -67,7 +67,7 @@ validation_error_response_definition = {
         },
         "errors": {
             "title": "Errors",
-            "description": "按字段聚合的错误信息，便于机器处理",
+            "description": "Errors grouped by field, machine-readable for form validation",
             "type": "object",
             "additionalProperties": {
                 "type": "array",
@@ -76,7 +76,7 @@ validation_error_response_definition = {
         },
         "message": {
             "title": "Message",
-            "description": "适合展示给用户的简短错误提示",
+            "description": "Human-readable summary message for display",
             "type": "string"
         }
     },

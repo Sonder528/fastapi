@@ -22,7 +22,8 @@ async def http_exception_handler(request: Request, exc: HTTPException) -> Respon
 def _get_error_loc_name(error: dict[str, Any]) -> str:
     loc = error.get("loc", ())
     if loc:
-        if loc[0] == "body":
+        param_types = ("body", "path", "query", "header", "cookie")
+        if loc[0] in param_types and len(loc) > 1:
             return ".".join(str(x) for x in loc[1:])
         return ".".join(str(x) for x in loc)
     return ""
@@ -43,7 +44,7 @@ def _generate_user_message(errors: list[dict[str, Any]]) -> str:
     field_count = len(grouped)
     
     if field_count == 0:
-        return "参数校验失败"
+        return "Validation failed"
     
     if field_count == 1:
         field = list(grouped.keys())[0]
@@ -54,8 +55,8 @@ def _generate_user_message(errors: list[dict[str, Any]]) -> str:
     
     fields = list(grouped.keys())
     if field_count <= 3:
-        return f"以下字段校验失败: {', '.join(fields)}"
-    return f"有 {field_count} 个字段校验失败，请检查提交数据"
+        return f"Validation failed for: {', '.join(fields)}"
+    return f"{field_count} fields failed validation"
 
 
 async def request_validation_exception_handler(
